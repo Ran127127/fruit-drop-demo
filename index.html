@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#eaf8ef">
+  <title>果果碰碰乐 · 十五关 Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-app">
+    <section class="game-card" id="gameCard">
+      <header class="topbar">
+        <div class="level-info">
+          <span class="eyebrow">FRUIT DROP</span>
+          <div class="level-line">
+            <h1 id="levelTitle">第 1 关</h1>
+            <span class="level-name" id="levelName">果园初体验</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-button" id="soundButton" type="button" aria-label="关闭音效" title="音效">
+            <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6.8 8.5H3.5v7h3.3L11 19V5Z"/><path d="M15 8.2a5 5 0 0 1 0 7.6M17.8 5.5a9 9 0 0 1 0 13"/></svg>
+            <svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6.8 8.5H3.5v7h3.3L11 19V5Z"/><path d="m15.5 9 5 5m0-5-5 5"/></svg>
+          </button>
+          <button class="icon-button" id="restartButton" type="button" aria-label="重新开始本关" title="重新开始">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M18.5 16a8 8 0 1 1 .8-7.8L20 12"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="progress-row">
+        <span id="remainingText">还剩 24 个</span>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="level-dots" aria-label="十五关进度"><i class="active"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="stage" id="stage">
+        <canvas id="gameCanvas" width="864" height="1240" aria-label="水果碰撞消除游戏区"></canvas>
+        <div class="drop-hint" id="dropHint">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M5 19h14"/></svg>
+          点击水果，让它落入漏斗
+        </div>
+        <div class="toast" id="toast" role="status"></div>
+      </div>
+
+      <footer class="controls">
+        <div class="basket-status">
+          <div class="basket-copy">
+            <span class="basket-label">漏斗容量</span>
+            <strong><span id="basketCount">0</span><small> / 5</small></strong>
+          </div>
+          <div class="capacity-pips" id="capacityPips" aria-label="漏斗已使用容量">
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <span class="match-tip">仅上下相邻同类可消除</span>
+        </div>
+        <div class="tool-row">
+          <button class="tool-button remove-tool" id="removePairButton" type="button">
+            <span class="tool-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5L12 3Z"/><path d="m19 16 .7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7L19 16Z"/></svg>
+            </span>
+            <span class="tool-copy"><strong>消除一组</strong><small>漏斗顶 + 上方同类</small></span>
+            <span class="tool-count" id="removePairCount">2</span>
+          </button>
+          <button class="tool-button shuffle-tool" id="shuffleButton" type="button">
+            <span class="tool-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3.5c4.5 0 4.5 10 9 10H20"/><path d="m17 14 3 3-3 3M4 17h3.5c1.8 0 2.8-1.5 3.8-3.5M14 7.8c.7-.5 1.5-.8 2.5-.8H20"/><path d="m17 4 3 3-3 3"/></svg>
+            </span>
+            <span class="tool-copy"><strong>打乱水果</strong><small>重排上方位置</small></span>
+            <span class="tool-count" id="shuffleCount">2</span>
+          </button>
+        </div>
+      </footer>
+
+      <div class="modal-backdrop" id="gameModal" hidden>
+        <div class="result-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+          <div class="result-illustration" id="modalIllustration" aria-hidden="true">
+            <span></span><span></span><span></span>
+            <svg viewBox="0 0 64 64"><path d="M18 25h28l-3 29H21l-3-29Z"/><path d="M23 26c0-16 18-16 18 0M25 36v9m7-9v9m7-9v9"/></svg>
+          </div>
+          <span class="modal-kicker" id="modalKicker">关卡完成</span>
+          <h2 id="modalTitle">果园清空啦！</h2>
+          <p id="modalDescription">所有水果都成功配对，下一关将带来更多挑战。</p>
+          <div class="result-stats">
+            <div><strong id="resultPairs">12</strong><span>成功配对</span></div>
+            <div><strong id="resultDrops">24</strong><span>投放水果</span></div>
+          </div>
+          <button class="primary-button" id="modalPrimaryButton" type="button">前往第 2 关</button>
+          <button class="text-button" id="modalSecondaryButton" type="button">再玩一次</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
