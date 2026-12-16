@@ -472,24 +472,34 @@
       showToast("漏斗里还没有水果，先投入一个");
       return;
     }
+    // 优先消除上方未掉落的同类；上方没有同类时，退化为消除漏斗内的同类
     const candidates = getWaitingFruits().filter(fruit => fruit.type === topFruit.type);
-    if (!candidates.length) {
-      showToast(`上方没有${FRUITS[topFruit.type].name}，暂时无法配对`);
+    const columnSame = column.filter(fruit => fruit !== topFruit && fruit.type === topFruit.type);
+    const upperFruit = candidates.length
+      ? candidates.reduce((closest, fruit) =>
+        Math.abs(fruit.x - topFruit.x) < Math.abs(closest.x - topFruit.x) ? fruit : closest)
+      : columnSame[columnSame.length - 1];
+    if (!upperFruit) {
+      showToast(`场上没有第二个${FRUITS[topFruit.type].name}，暂时无法配对`);
       return;
     }
-    const upperFruit = candidates.reduce((closest, fruit) =>
-      Math.abs(fruit.x - topFruit.x) < Math.abs(closest.x - topFruit.x) ? fruit : closest);
     removePairUses--;
     spawnParticles(topFruit.x, topFruit.y, FRUITS[topFruit.type].color, 12);
     spawnParticles(upperFruit.x, upperFruit.y, FRUITS[upperFruit.type].color, 12);
     floatTexts.push({ x: SLOT_X, y: topFruit.y - 18, text: "道具消除", life: 1 });
     removeColumnFruit(topFruit);
-    detachRopes(upperFruit);
-    fruits = fruits.filter(fruit => fruit !== upperFruit);
+    if (upperFruit.state === "column") {
+      removeColumnFruit(upperFruit);
+    } else {
+      detachRopes(upperFruit);
+      fruits = fruits.filter(fruit => fruit !== upperFruit);
+    }
     matchedPairs++;
     settleTimer = 0.16;
     playMatchSound();
-    showToast("已移除漏斗顶部水果和上方同类");
+    showToast(upperFruit.state === "column"
+      ? "已移除漏斗顶部水果与漏斗内同类"
+      : "已移除漏斗顶部水果和上方同类");
     updateInterface();
     checkLevelComplete();
   }
