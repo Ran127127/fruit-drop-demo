@@ -11,7 +11,7 @@
   const CONE_TOP = 296;
   const CONE_HALF = 152;
   const CHUTE_TOP = 344;
-  const CHUTE_FLOOR = 584;
+  const CHUTE_FLOOR = 558;
   const MAX_COLUMN = 5;
   const POP_FRAMES = 12;
 
@@ -993,7 +993,7 @@
   function drawBasketBase() {
     const left = SLOT_X - 54;
     const width = 108;
-    const top = 546;
+    const top = 520;
 
     ctx.save();
     ctx.shadowColor = "rgba(60,40,20,.28)";
