@@ -924,9 +924,9 @@
   function drawFunnelBack() {
     // 竖槽内壁的暗部，制造纵深
     const shaft = ctx.createLinearGradient(0, CONE_TOP, 0, CHUTE_FLOOR);
-    shaft.addColorStop(0, "rgba(92,68,42,.16)");
-    shaft.addColorStop(0.5, "rgba(84,60,36,.34)");
-    shaft.addColorStop(1, "rgba(64,45,27,.5)");
+    shaft.addColorStop(0, "rgba(84,108,136,.14)");
+    shaft.addColorStop(0.5, "rgba(74,98,126,.3)");
+    shaft.addColorStop(1, "rgba(58,80,108,.44)");
     ctx.beginPath();
     ctx.moveTo(SLOT_X - CONE_HALF, CONE_TOP);
     ctx.lineTo(SLOT_X + CONE_HALF, CONE_TOP);
@@ -957,15 +957,15 @@
     ctx.closePath();
 
     const wallGradient = ctx.createLinearGradient(0, CONE_TOP, 0, HEIGHT);
-    wallGradient.addColorStop(0, "#f3e5c2");
-    wallGradient.addColorStop(0.45, "#e7d4a8");
-    wallGradient.addColorStop(1, "#cdb684");
+    wallGradient.addColorStop(0, "#f4f9fd");
+    wallGradient.addColorStop(0.45, "#e0eaf4");
+    wallGradient.addColorStop(1, "#c6d6e5");
     ctx.fillStyle = wallGradient;
     ctx.fill();
 
     ctx.save();
     ctx.clip();
-    ctx.strokeStyle = "rgba(150,120,74,.16)";
+    ctx.strokeStyle = "rgba(118,148,180,.16)";
     ctx.lineWidth = 2;
     for (let y = CONE_TOP + 22; y < HEIGHT; y += 26) {
       ctx.beginPath();
@@ -973,7 +973,7 @@
       ctx.lineTo(WIDTH, y);
       ctx.stroke();
     }
-    ctx.strokeStyle = "rgba(255,255,255,.22)";
+    ctx.strokeStyle = "rgba(255,255,255,.42)";
     ctx.lineWidth = 1;
     for (let x = 24; x < WIDTH; x += 46) {
       ctx.beginPath();
@@ -989,13 +989,13 @@
     ctx.moveTo(innerTop, CONE_TOP - 2);
     ctx.lineTo(innerNeck, CHUTE_TOP + 2);
     ctx.lineTo(innerNeck, HEIGHT - 16);
-    ctx.strokeStyle = "rgba(122,88,44,.5)";
+    ctx.strokeStyle = "rgba(88,116,148,.4)";
     ctx.lineWidth = 16;
     ctx.stroke();
-    ctx.strokeStyle = "#e9bf71";
+    ctx.strokeStyle = "#a8c1d8";
     ctx.lineWidth = 12;
     ctx.stroke();
-    ctx.strokeStyle = "rgba(255,243,205,.8)";
+    ctx.strokeStyle = "rgba(245,251,255,.85)";
     ctx.lineWidth = 3;
     ctx.stroke();
   }
@@ -1006,17 +1006,17 @@
     const top = 520;
 
     ctx.save();
-    ctx.shadowColor = "rgba(60,40,20,.28)";
+    ctx.shadowColor = "rgba(56,74,94,.24)";
     ctx.shadowBlur = 14;
     ctx.shadowOffsetY = 5;
     roundedRect(left, top, width, HEIGHT - top + 10, 12);
-    ctx.fillStyle = "#a97844";
+    ctx.fillStyle = "#8fa2b4";
     ctx.fill();
     ctx.shadowColor = "transparent";
 
     const body = ctx.createLinearGradient(0, top, 0, HEIGHT);
-    body.addColorStop(0, "#c69257");
-    body.addColorStop(1, "#8f6236");
+    body.addColorStop(0, "#bfcedb");
+    body.addColorStop(1, "#7e90a3");
     roundedRect(left, top, width, HEIGHT - top + 10, 12);
     ctx.fillStyle = body;
     ctx.fill();
@@ -1024,7 +1024,7 @@
     ctx.save();
     roundedRect(left, top, width, HEIGHT - top + 10, 12);
     ctx.clip();
-    ctx.strokeStyle = "rgba(96,62,28,.25)";
+    ctx.strokeStyle = "rgba(72,92,114,.22)";
     ctx.lineWidth = 2;
     for (let y = top + 9; y < HEIGHT + 10; y += 11) {
       ctx.beginPath();
@@ -1048,17 +1048,17 @@
     const left = SLOT_X - 58;
     const right = SLOT_X + 58;
     const rim = ctx.createLinearGradient(0, 578, 0, 606);
-    rim.addColorStop(0, "#f0d29a");
-    rim.addColorStop(0.35, "#d9ab68");
-    rim.addColorStop(1, "#a97844");
+    rim.addColorStop(0, "#e8f1f8");
+    rim.addColorStop(0.35, "#c4d4e2");
+    rim.addColorStop(1, "#8fa2b4");
     roundedRect(left, 578, right - left, 28, 10);
     ctx.fillStyle = rim;
     ctx.fill();
-    ctx.fillStyle = "rgba(255,246,214,.7)";
+    ctx.fillStyle = "rgba(255,255,255,.72)";
     roundedRect(left + 6, 580, right - left - 12, 4, 2);
     ctx.fill();
 
-    ctx.strokeStyle = "rgba(120,84,44,.35)";
+    ctx.strokeStyle = "rgba(86,106,128,.32)";
     ctx.lineWidth = 2;
     for (let x = left + 10; x < right - 6; x += 12) {
       ctx.beginPath();
