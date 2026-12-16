@@ -186,7 +186,6 @@ button:focus-visible { outline: 3px solid rgba(60,155,98,.28); outline-offset: 3
 .remove-tool .tool-icon svg path:first-child { fill: rgba(255,255,255,.13); }
 .tool-copy { min-width: 0; }
 .tool-copy strong { display: block; font-size: 12px; line-height: 1.4; white-space: nowrap; }
-.tool-copy small { display: block; margin-top: 1px; font-size: 8px; opacity: .7; white-space: nowrap; }
 .tool-count {
   position: absolute;
   top: -5px;
@@ -258,7 +257,6 @@ button:focus-visible { outline: 3px solid rgba(60,155,98,.28); outline-offset: 3
 }
 @media (max-width: 360px) {
   .level-name, .match-tip { display: none; }
-  .tool-copy small { display: none; }
   .tool-button { padding: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
