@@ -83,6 +83,7 @@
   const capacityPips = [...document.querySelectorAll("#capacityPips i")];
   const levelDots = [...document.querySelectorAll(".level-dots i")];
   const sprites = {};
+  let backgroundImage = null;
 
   let fruits = [];
   let column = [];
@@ -857,6 +858,15 @@
   }
 
   function drawBackground() {
+    // 优先使用美术背景图，铺满画布（cover 裁切）
+    if (backgroundImage) {
+      const scale = Math.max(WIDTH / backgroundImage.width, HEIGHT / backgroundImage.height);
+      const drawWidth = backgroundImage.width * scale;
+      const drawHeight = backgroundImage.height * scale;
+      ctx.drawImage(backgroundImage, (WIDTH - drawWidth) / 2, (HEIGHT - drawHeight) / 2, drawWidth, drawHeight);
+      return;
+    }
+
     const sky = ctx.createLinearGradient(0, 0, 0, HEIGHT);
     sky.addColorStop(0, "#96d9ee");
     sky.addColorStop(0.66, "#d5f0ed");
@@ -1161,6 +1171,15 @@
       };
       image.src = `assets/${type}.png`;
     }
+  }
+
+  // 加载美术背景图，加载失败时回退到内置渐变天空
+  function loadBackgroundImage() {
+    const image = new Image();
+    image.onload = () => {
+      backgroundImage = image;
+    };
+    image.src = "assets/background.jpg";
   }
 
   function fruitGradient(context, radius, inner, outer) {
@@ -1562,6 +1581,7 @@
 
   makeSprites();
   loadFruitImages();
+  loadBackgroundImage();
   initLevel(0);
   requestAnimationFrame(frame);
 })();
