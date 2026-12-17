@@ -1169,7 +1169,7 @@
         const h = image.height * scale;
         c.drawImage(image, (sprite.width - w) / 2, (sprite.height - h) / 2, w, h);
       };
-      image.src = `assets/${type}.png?v=20261217a`;
+      image.src = `assets/${type}.png?v=20261217b`;
     }
   }
 
@@ -1179,7 +1179,7 @@
     image.onload = () => {
       backgroundImage = image;
     };
-    image.src = "assets/background.jpg?v=20261217a";
+    image.src = "assets/background.jpg?v=20261217b";
   }
 
   function fruitGradient(context, radius, inner, outer) {
